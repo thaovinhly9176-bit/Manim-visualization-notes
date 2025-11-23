@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manim 可视化制作 · 知识速查</title>
+    
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 引入 Lucide 图标库 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- 自定义简单动画样式 -->
+    <style>
+        @keyframes fadeInSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInZoom {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes fadeInSlideRight {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .animate-slide-up { animation: fadeInSlideUp 0.5s ease-out forwards; }
+        .animate-zoom { animation: fadeInZoom 0.5s ease-out forwards; }
+        .animate-slide-right { animation: fadeInSlideRight 0.5s ease-out forwards; }
+        
+        /* 隐藏滚动条但保持滚动功能 */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans text-slate-800 p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden border border-slate-200">
+        
+        <!-- Header -->
+        <header class="bg-gradient-to-r from-slate-800 to-slate-900 text-white p-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold flex items-center gap-3">
+                        <i data-lucide="film" class="w-8 h-8 text-purple-400"></i>
+                        Manim 可视化制作 · 知识速查
+                    </h1>
+                    <p class="text-slate-300 mt-2 opacity-90">v0.19.0+ 现代化标准流程 (Windows 推荐)</p>
+                </div>
+                <div class="hidden md:block text-right text-sm text-slate-400">
+                    <p>更新日期: 2025</p>
+                    <p>环境: Python 3.9+</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="flex border-b border-slate-200 bg-slate-50">
+            <button onclick="switchTab('workflow')" id="btn-workflow" class="tab-btn flex-1 py-4 px-6 text-center font-medium transition-colors bg-white border-b-2 border-purple-600 text-purple-700">
+                1. 制作流程 (Workflow)
+            </button>
+            <button onclick="switchTab('install')" id="btn-install" class="tab-btn flex-1 py-4 px-6 text-center font-medium transition-colors text-slate-500 hover:text-slate-700">
+                2. 必备工具 (The Stack)
+            </button>
+            <button onclick="switchTab('deepdive')" id="btn-deepdive" class="tab-btn flex-1 py-4 px-6 text-center font-medium transition-colors text-slate-500 hover:text-slate-700">
+                3. 核心原理 (Why?)
+            </button>
+        </div>
+
+        <!-- Content Area -->
+        <div class="p-6 md:p-8 bg-slate-50 min-h-[500px]">
+            
+            <!-- TAB 1: WORKFLOW -->
+            <div id="content-workflow" class="tab-content animate-slide-up space-y-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h2 class="text-xl font-bold mb-6 flex items-center gap-2 text-slate-800">
+                        <i data-lucide="code" class="w-5 h-5 text-purple-600"></i>
+                        从代码到视频的流水线
+                    </h2>
+                    
+                    <div class="flex flex-col md:flex-row items-stretch justify-between gap-4 relative">
+                        <!-- Step 1 -->
+                        <div class="flex-1 bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg relative group hover:-translate-y-1 transition-transform duration-300">
+                            <div class="absolute top-2 right-2 text-blue-200 font-black text-4xl opacity-20">01</div>
+                            <h3 class="font-bold text-blue-800 mb-2">编写 (Code)</h3>
+                            <p class="text-sm text-blue-700 mb-2">在 VS Code 中编写 Python 脚本</p>
+                            <div class="bg-white/80 p-2 rounded text-xs font-mono text-slate-600 border border-blue-100">
+                                class Scene(Scene):<br/>
+                                &nbsp;&nbsp;def construct(self):...
+                            </div>
+                        </div>
+
+                        <i data-lucide="arrow-right" class="hidden md:block w-8 h-8 text-slate-300 self-center flex-shrink-0"></i>
+
+                        <!-- Step 2 -->
+                        <div class="flex-1 bg-purple-50 border-l-4 border-purple-500 p-4 rounded-r-lg relative group hover:-translate-y-1 transition-transform duration-300">
+                            <div class="absolute top-2 right-2 text-purple-200 font-black text-4xl opacity-20">02</div>
+                            <h3 class="font-bold text-purple-800 mb-2">渲染 (Render)</h3>
+                            <p class="text-sm text-purple-700 mb-2">Manim 库逐帧计算图像</p>
+                            <div class="flex gap-2">
+                                <span class="text-xs bg-purple-200 text-purple-800 px-2 py-1 rounded">Cairo (绘图)</span>
+                                <span class="text-xs bg-purple-200 text-purple-800 px-2 py-1 rounded">LaTeX (公式)</span>
+                            </div>
+                        </div>
+
+                        <i data-lucide="arrow-right" class="hidden md:block w-8 h-8 text-slate-300 self-center flex-shrink-0"></i>
+
+                        <!-- Step 3 -->
+                        <div class="flex-1 bg-orange-50 border-l-4 border-orange-500 p-4 rounded-r-lg relative group hover:-translate-y-1 transition-transform duration-300">
+                            <div class="absolute top-2 right-2 text-orange-200 font-black text-4xl opacity-20">03</div>
+                            <h3 class="font-bold text-orange-800 mb-2">合成 (Encode)</h3>
+                            <p class="text-sm text-orange-700 mb-2">PyAV (内置FFmpeg) 将帧拼合</p>
+                            <div class="bg-white/80 p-2 rounded text-xs text-center font-bold text-orange-600 border border-orange-100">
+                                PNGs ➔ .MP4
+                            </div>
+                        </div>
+
+                        <i data-lucide="arrow-right" class="hidden md:block w-8 h-8 text-slate-300 self-center flex-shrink-0"></i>
+
+                        <!-- Step 4 -->
+                        <div class="flex-1 bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg relative group hover:-translate-y-1 transition-transform duration-300">
+                            <div class="absolute top-2 right-2 text-green-200 font-black text-4xl opacity-20">04</div>
+                            <h3 class="font-bold text-green-800 mb-2">预览 (Preview)</h3>
+                            <p class="text-sm text-green-700 mb-2">Sideview 插件实时查看</p>
+                            <div class="flex items-center justify-center h-10 bg-slate-800 rounded text-white text-xs">
+                                <span class="animate-pulse">▶ Playing...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-bold text-slate-700 mb-3 flex items-center gap-2">
+                            <i data-lucide="terminal" class="w-4 h-4"></i>
+                            常用指令速查
+                        </h3>
+                        <code class="block bg-slate-800 text-green-400 p-4 rounded-lg text-sm font-mono mb-2">
+                            manim -pql demo.py SceneName
+                        </code>
+                        <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
+                            <li><span class="font-bold bg-slate-100 px-1">-p</span>: 完成后立即预览 (Preview)</li>
+                            <li><span class="font-bold bg-slate-100 px-1">-ql</span>: 低画质渲染 (Quality Low) - 调试用</li>
+                            <li><span class="font-bold bg-slate-100 px-1">-qh</span>: 高画质渲染 (Quality High) - 最终输出</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-600 to-indigo-700 p-5 rounded-xl shadow-sm text-white">
+                        <h3 class="font-bold mb-2">新手建议</h3>
+                        <p class="text-sm opacity-90 leading-relaxed">
+                            刚开始不要追求高画质，全部使用 <span class="font-mono bg-white/20 px-1 rounded">-ql</span> 渲染，速度快，能立即看到动画逻辑是否正确。只有最后导出视频发给别人看时，才使用 <span class="font-mono bg-white/20 px-1 rounded">-qh</span>。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: INSTALLATION -->
+            <div id="content-install" class="tab-content hidden animate-zoom grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Essential Column -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i>
+                            必须安装 (Essential)
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4 p-3 hover:bg-slate-50 rounded-lg transition-colors">
+                                <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center text-yellow-600 font-bold shrink-0">Py</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">Python 3.9+</h4>
+                                    <p class="text-sm text-slate-500">基石。安装时必须勾选 "Add to PATH"。</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-3 hover:bg-slate-50 rounded-lg transition-colors">
+                                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-bold shrink-0">M</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">Manim Community</h4>
+                                    <code class="text-xs bg-slate-100 px-2 py-1 rounded text-purple-600 mt-1 inline-block">pip install manim</code>
+                                    <p class="text-sm text-slate-500 mt-1">现代版已内置 PyAV (FFmpeg)，无需单独配置。</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-3 hover:bg-slate-50 rounded-lg transition-colors">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold shrink-0">VS</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">VS Code + 插件</h4>
+                                    <ul class="text-sm text-slate-500 list-disc pl-4 mt-1">
+                                        <li><strong>Python Extension</strong>: 微软官方</li>
+                                        <li><strong>Manim Sideview</strong>: 实时侧边栏预览 (神器!)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <i data-lucide="settings" class="w-5 h-5 text-slate-500"></i>
+                            LaTeX 选择：MiKTeX vs TeX Live
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="border border-green-200 bg-green-50 rounded-lg p-4 relative overflow-hidden">
+                                <div class="absolute top-0 right-0 bg-green-500 text-white text-xs px-2 py-1 rounded-bl">新手/Windows 推荐</div>
+                                <h4 class="font-bold text-green-800 mb-2">MiKTeX</h4>
+                                <ul class="text-sm text-green-800 space-y-2">
+                                    <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3 h-3"></i> 轻量级，按需下载</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3 h-3"></i> 安装快 (几百MB)</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="alert-triangle" class="w-3 h-3 text-yellow-600"></i> <strong>关键设置：</strong></li>
+                                </ul>
+                                <div class="mt-2 text-xs bg-white p-2 rounded border border-green-200 text-slate-600">
+                                    Settings ➔ General ➔ Install missing packages:<br/>
+                                    <strong>Always (必须选这个!)</strong>
+                                </div>
+                            </div>
+
+                            <div class="border border-slate-200 bg-white rounded-lg p-4 opacity-75 hover:opacity-100 transition-opacity">
+                                <h4 class="font-bold text-slate-700 mb-2">TeX Live</h4>
+                                <ul class="text-sm text-slate-600 space-y-2">
+                                    <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3 h-3"></i> 极其稳定，环境纯净</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check-circle" class="w-3 h-3"></i> 一次性装全 (One and done)</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="x-circle" class="w-3 h-3 text-red-400"></i> 巨大 (7GB+)，安装慢</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checklist Column -->
+                <div class="bg-slate-800 text-white rounded-xl p-6 shadow-xl">
+                    <h3 class="font-bold mb-6 border-b border-slate-700 pb-2">安装自检清单</h3>
+                    <div class="space-y-4">
+                        <label class="flex items-center gap-3 cursor-pointer group select-none">
+                            <input type="checkbox" class="w-5 h-5 rounded accent-purple-500 cursor-pointer">
+                            <span class="group-hover:text-purple-300 transition-colors">安装 Python (3.9+)</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group select-none">
+                            <input type="checkbox" class="w-5 h-5 rounded accent-purple-500 cursor-pointer">
+                            <span class="group-hover:text-purple-300 transition-colors">pip install manim</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group select-none">
+                            <input type="checkbox" class="w-5 h-5 rounded accent-purple-500 cursor-pointer">
+                            <span class="group-hover:text-purple-300 transition-colors">安装 MiKTeX</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group select-none">
+                            <input type="checkbox" class="w-5 h-5 rounded accent-purple-500 cursor-pointer">
+                            <div class="flex flex-col">
+                                <span class="text-yellow-400 font-bold group-hover:text-yellow-200 transition-colors">设置 MiKTeX 自动下载</span>
+                                <span class="text-xs text-slate-400">"Install on-the-fly: Always"</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group select-none">
+                            <input type="checkbox" class="w-5 h-5 rounded accent-purple-500 cursor-pointer">
+                            <span class="group-hover:text-purple-300 transition-colors">安装 VS Code</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group select-none">
+                            <input type="checkbox" class="w-5 h-5 rounded accent-purple-500 cursor-pointer">
+                            <span class="group-hover:text-purple-300 transition-colors">插件: Manim Sideview</span>
+                        </label>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-slate-700 text-xs text-slate-400 text-center">
+                        全绿? 开始你的创作吧!
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: DEEP DIVE -->
+            <div id="content-deepdive" class="tab-content hidden animate-slide-right space-y-8">
+                <!-- PyAV vs FFmpeg -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-indigo-50 p-4 border-b border-indigo-100">
+                        <h3 class="font-bold text-indigo-900 flex items-center gap-2">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                            核心变革：PyAV vs FFmpeg
+                        </h3>
+                    </div>
+                    <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+                        <div class="p-6 bg-slate-50 opacity-70">
+                            <div class="flex justify-between items-center mb-4">
+                                <h4 class="font-bold text-slate-500">旧时代 (Legacy)</h4>
+                                <span class="text-xs bg-slate-200 px-2 py-1 rounded text-slate-500">Old Way</span>
+                            </div>
+                            <div class="text-center space-y-4">
+                                <div class="border-2 border-dashed border-slate-300 p-4 rounded-lg">
+                                    Python ➔ <span class="text-red-500 font-mono">PATH?</span> ➔ FFmpeg.exe
+                                </div>
+                                <p class="text-sm text-slate-500">
+                                    需要手动下载 FFmpeg，手动配置环境变量。<br/>
+                                    <span class="text-red-500 font-bold">痛点：</span>稍微配错一点就报错 "Command not found"。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-6 bg-white relative">
+                            <div class="absolute top-0 right-0 bg-green-500 text-white text-xs px-2 py-1 rounded-bl">现在 (v0.19.0+)</div>
+                            <div class="flex justify-between items-center mb-4">
+                                <h4 class="font-bold text-green-700">新时代 (PyAV)</h4>
+                                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">Current</span>
+                            </div>
+                            <div class="text-center space-y-4">
+                                <div class="border-2 border-green-500 bg-green-50 p-4 rounded-lg shadow-sm">
+                                    Python <span class="text-green-600 font-bold mx-2">[ 内置 PyAV 库 ]</span> 直接输出
+                                </div>
+                                <p class="text-sm text-slate-600">
+                                    PyAV 是 FFmpeg 的 Python 绑定。<br/>
+                                    <strong>安装 Manim 时自带 FFmpeg 核心能力。</strong><br/>
+                                    <span class="text-green-600 font-bold">优势：</span>零配置，开箱即用，性能更稳。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LaTeX Section -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h3 class="font-bold text-slate-800 mb-4">为什么 LaTeX 没有内置？</h3>
+                    <div class="flex flex-col md:flex-row gap-6 items-center">
+                        <div class="flex-1 text-sm text-slate-600 leading-relaxed space-y-3">
+                            <p>
+                                虽然 FFmpeg 被“收编”了，但 LaTeX 依然是独立安装的庞然大物。
+                            </p>
+                            <ul class="space-y-2">
+                                <li class="flex items-start gap-2">
+                                    <span class="bg-slate-200 text-slate-600 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">1</span>
+                                    <span><strong>体积太大：</strong>完整版 LaTeX 有 7GB+，如果塞进 Manim 安装包，没人愿意下载。</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="bg-slate-200 text-slate-600 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">2</span>
+                                    <span><strong>生态复杂：</strong>涉及字体管理、编译链，难以简单的打包成 Python 库。</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="w-full md:w-1/3 bg-yellow-50 border border-yellow-200 p-4 rounded-lg">
+                            <h4 class="text-yellow-800 font-bold text-sm mb-2 flex items-center gap-2">
+                                <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                                避坑指南
+                            </h4>
+                            <p class="text-xs text-yellow-700">
+                                Manim 在后台调用 LaTeX。如果 MiKTeX 弹窗询问是否下载包，Manim 无法点击，会导致卡死。所以必须设置 <strong>Always Install</strong>。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <!-- Footer -->
+        <div class="bg-slate-50 border-t border-slate-200 p-4 text-center text-xs text-slate-400">
+            Made for Manim Learners
+        </div>
+    </div>
+
+    <script>
+        // 初始化图标
+        lucide.createIcons();
+
+        function switchTab(tabName) {
+            // 1. 隐藏所有内容
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+                // 移除动画类以便下次重新触发
+                content.classList.remove('animate-slide-up', 'animate-zoom', 'animate-slide-right');
+            });
+
+            // 2. 显示选中的内容并添加动画
+            const activeContent = document.getElementById(`content-${tabName}`);
+            activeContent.classList.remove('hidden');
+            
+            // 根据tab添加不同的动画效果
+            if (tabName === 'workflow') activeContent.classList.add('animate-slide-up');
+            if (tabName === 'install') activeContent.classList.add('animate-zoom');
+            if (tabName === 'deepdive') activeContent.classList.add('animate-slide-right');
+
+            // 3. 更新按钮样式
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                // Reset to default style
+                btn.className = 'tab-btn flex-1 py-4 px-6 text-center font-medium transition-colors text-slate-500 hover:text-slate-700 cursor-pointer';
+            });
+
+            // Set active style
+            const activeBtn = document.getElementById(`btn-${tabName}`);
+            activeBtn.className = 'tab-btn flex-1 py-4 px-6 text-center font-medium transition-colors bg-white border-b-2 border-purple-600 text-purple-700 cursor-default';
+            
+            // 刷新图标（防止动态显示时图标未加载）
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
